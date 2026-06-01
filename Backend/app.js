@@ -12,7 +12,7 @@ import { connectToDB } from './modules/dbconnection.js'
 import CheckIsAuthenticated from './middleware/CheckisAuthenticated.js'
 const app = express()
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin:["http://localhost:5173","https://frontendofporfoilo.onrender.com"],
     credentials: true,
 }))
 app.use(cookieParser())
