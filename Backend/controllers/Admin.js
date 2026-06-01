@@ -15,7 +15,12 @@ export const loginController = async (req, res) => {
         if (!isMatch) return res.status(300).json({ message: "wrong password" })
         const token = jwt.sign({ username, iat: Date.now() }, process.env.SECRET, { expiresIn: '1h' })
         // console.log(token)
-        res.cookie('token', token, { httpOnly: true, maxAge: 60 * 60 * 1000 })
+        res.cookie('token', token, {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+  maxAge: 60 * 60 * 1000,
+})
         return res.status(200).json({ message: "logged in" })
 
 
