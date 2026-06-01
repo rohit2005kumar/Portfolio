@@ -26,7 +26,7 @@ const Navbar = () => {
                     <NavLink to={'/about'}className={({ isActive }) => isActive ? "bg-[#19d5fb] p-2 rounded-2xl text-black": "" }>About</NavLink>
                     <NavLink to={'/skills'}className={({ isActive }) => isActive ? "bg-[#19d5fb] p-2 rounded-2xl text-black": "" }>Skills</NavLink>
                     <NavLink to={'/projects'} className={({ isActive }) => isActive ? "bg-[#19d5fb] p-2 rounded-2xl text-black": "" }>Projects</NavLink>
-                    <NavLink to={'/contact'} className={({ isActive }) => isActive ? "bg-[#19d5fb] p-2 rounded-2xl text-black": "" }>contact</NavLink>
+                    <NavLink to={'/contact'} className={({ isActive }) => isActive ? "bg-[#19d5fb] p-2 rounded-2xl text-black": "" }>Contact</NavLink>
                     </div>
                     {/* <NavLink to={"/whatsapp" } target=''>whatsapp me</NavLink> */}
 

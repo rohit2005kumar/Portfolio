@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { IoCloudUploadOutline } from "react-icons/io5";
 import { uploadFile } from '../services/fileUpload';
 import { toast } from 'react-toastify';
+import Spinner from '../compontes/Spinner';
 
 const AddProject = () => {
     const [formData, setFormData] = useState({
@@ -26,7 +27,7 @@ const AddProject = () => {
         }
 
     }
-    if(loading)return  <p>uploading....</p> 
+    if(loading)return  <Spinner content={"Uploading...."}/> 
     const formsubmit = async (e) => {
         setLoading(true)
         e.preventDefault()

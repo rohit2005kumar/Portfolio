@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { IoCloudUploadOutline } from 'react-icons/io5'
 import { updateResume } from '../services/fileUpload';
 import { toast } from 'react-toastify';
+import Spinner from '../compontes/Spinner';
 
 const UpdateResume = () => {
   const [fileName,setFileName]=useState("Please Select File....");
@@ -13,7 +14,7 @@ const UpdateResume = () => {
     setFileName(e.target.files[0].name)
 
   }
-  if(loading) return <span>Resume Updating..........</span>
+  if(loading) return <Spinner content={"Updating resume......"}/>
 
   const formSubmit=async(e)=>{
     e.preventDefault()

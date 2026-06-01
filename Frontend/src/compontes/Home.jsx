@@ -25,7 +25,7 @@ const Home = () => {
   
     I'm web developer, a passionate Software Developer who enjoys 
     understanding how system works- fro low-level logic circuits to high-level circuits
-    to high level applications.With solid experinece in java,python and morder web technologies
+    to high level applications.With solid experinece in java,python and mordern web technologies
     i aim to create efficent, reliable,and scalable software that combines logic and creativity
   
       </div>

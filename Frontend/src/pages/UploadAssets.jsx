@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { IoCloudUploadOutline } from 'react-icons/io5'
 import { uploadAssets } from '../services/fileUpload'
 import { toast } from 'react-toastify'
+import Spinner from '../compontes/Spinner'
 
 const UploadAssets = () => {
     const[uploadFiles,setUploadFiles]=useState({
@@ -54,7 +55,7 @@ setUploadFiles({
 
 
     }
-    if(loading)return <span>Uploading......</span>
+    if(loading)return <Spinner content={"Uploading......"}/>
   return (
     <form  onSubmit={formSubmit} className='flex gap-2 flex-col justify-center items-center'>
     <div className='flex sm:flex-row flex-col gap-2 justify-evenly' >

@@ -2,12 +2,14 @@
 import React, { useState } from 'react'
 import ProjectCard from './ProjectCard'
 import { useAuthcontext } from '../hooks/authhook'
+import Spinner from './Spinner'
 const Projects = () => {
   const{allProjects}=useAuthcontext()
   // const [loading,setLoading]=useState(false)
   // console.log(allProjects)
+  //<div className='flex justify-center items-center'><span className='text-blue-600 text-center font-bold '>Fetching Projects ......</span></div>
   
-if(allProjects.length==0)return <div className='flex justify-center items-center'><span className='text-blue-600 text-center font-bold '>Fetching Projects ......</span></div>
+if(allProjects.length==0)return <Spinner content={"Fetching Projects"}/>
   return (
     <>
     <div className='flex justify-center gap-4 sm:gap-5 flex-col items-center'>

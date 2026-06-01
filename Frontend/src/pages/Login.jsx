@@ -3,6 +3,7 @@ import { getme, login } from '../services/auth'
 import { toast } from 'react-toastify'
 import { useAuthcontext } from '../hooks/authhook'
 import { useNavigate } from 'react-router-dom'
+import Spinner from '../compontes/Spinner'
 
 const Login = () => {
     const [formData, setFormData] = useState({
@@ -11,7 +12,7 @@ const Login = () => {
     })
     const nav = useNavigate()
     const { setUser, User, setLoading ,loading} = useAuthcontext()
-    if(loading)return <p>loading......</p>
+    if(loading)return <Spinner content={'loading....'}/>
 
     const handleInputs = (e) => {
         // console.log(formData.username)
