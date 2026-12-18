@@ -7,8 +7,10 @@ import { sendContactPeopleData } from '../services/contactPeople'
 
 const ContactForm = () => {
   const [input, setInput] = useState({ inp1: '', inp2: '', inp3: '' })
+  const [loading,setLoading]=useState(false);
   const [Message,setMessage]=useState('')
   const submitform=async()=>{
+    
     {
       if(input.inp1.length==0){
         toast("Name should not be empty")
@@ -34,6 +36,7 @@ const ContactForm = () => {
       message:Message
     }//https://portfolio-backend-azip.onrender.com/connect
     try {
+      setLoading(true)
       const res= await sendContactPeopleData(userinfo);
       toast.success(res.message)
     } catch (error) {
@@ -41,6 +44,7 @@ const ContactForm = () => {
     }finally{
        setInput(()=>{return{inp1:'',inp3:'',inp2:''}})
     setMessage('')
+    setLoading(false)
     }
 
    
@@ -65,7 +69,7 @@ const ContactForm = () => {
         }} className='border border-gray-500  h-16  w-full outline-none p-2 rounded-2xl mb-4' placeholder='Your Subject' />
         <textarea name="Message" id="" required placeholder='Your Message' 
         value={Message} onChange={(e)=>{setMessage(e.target.value)}} className='p-2 border rounded-2xl w-full  outline-none border-gray-500   h-40'></textarea>
-        <button  onClick={submitform} className='border h-16 w-full  rounded-2xl mb-4 bg-[#19d5fb] text-black'>Send Message</button>
+        <button  onClick={submitform} className='border h-16 w-full  rounded-2xl mb-4 bg-[#19d5fb] text-black'>{!loading ? "Send Message":'please wait.......'}</button>
       </form>
       <ToastContainer className='w-[20%]'/>
     </div>
