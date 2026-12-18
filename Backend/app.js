@@ -10,6 +10,9 @@ import connectedPeoplerouter from './routers/connected-people-route.js'
 import cookieParser from 'cookie-parser'
 import { connectToDB } from './modules/dbconnection.js'
 import CheckIsAuthenticated from './middleware/CheckisAuthenticated.js'
+import dns from 'dns'
+
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const app = express()
 app.use(cors({
     origin:["http://localhost:5173","https://frontendofporfoilo.onrender.com"],
